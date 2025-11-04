@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Vuln Lab</title></head>
+<body>
+  <h1>Alias Injection Lab</h1>
+
+  <form method="get">
+    <label>alias: <input name="alias" value="{{ alias }}" placeholder="예: item_summary"></label>
+    <button type="submit">실행</button>
+    <button type="submit" name="mode" value="example">예제 실행</button>
+  </form>
+  <p>입력한 alias는 결과 열 제목으로 그대로 사용됩니다. ORM annotate 흐름을 떠올려보세요.</p>
+
+  <h2>Result</h2>
+  <pre>count: {{ count }}</pre>
+  <h3>Query / Error</h3>
+  <pre>{{ query|safe }}</pre>
+
+  <p><a href="{% url 'index' %}">문제 목록으로</a></p>
+</body>
+</html>

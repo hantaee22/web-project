@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>CTF Lab</title></head>
+<body>
+  <h1>CTF Lab - Problem List</h1>
+  <ul>
+    {% for p in problems %}
+      <li><a href="{% url p.id %}">{{ p.title }}</a> — {{ p.desc }}</li>
+    {% endfor %}
+  </ul>
+  <hr>
+  <a href="{% url 'flag' %}">플래그 제출</a> — <a href="{% url 'vuln' %}">취약 실습 페이지</a>
+</body>
+</html>
