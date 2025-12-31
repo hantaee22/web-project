@@ -3,10 +3,13 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# 개발/실습 환경이므로 기본값을 두지만 실제 서비스라면 반드시 환경변수로만 관리
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "unsafe-default")
 
+# 취약 실습 페이지라 DEBUG를 켜둔 상태(프로덕션에서는 False 필요)
 DEBUG = True
 
+# CTF 편의를 위해 모든 호스트 허용(실전에서는 제한 필수)
 ALLOWED_HOSTS = ["*"]
 
 INSTALLED_APPS = [
@@ -48,6 +51,7 @@ WSGI_APPLICATION = "vulnsite.wsgi.application"
 
 DATABASES = {
     "default": {
+        # MySQL을 사용하며 docker-compose의 db 서비스와 연동
         "ENGINE": "django.db.backends.mysql",
         "NAME": os.environ.get("DATABASE_NAME", "vuln"),
         "USER": os.environ.get("DATABASE_USER", "root"),

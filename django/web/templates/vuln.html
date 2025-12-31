@@ -2,9 +2,11 @@
 <html>
 <head><meta charset="utf-8"><title>Vuln Lab</title></head>
 <body>
+  <!-- alias 값을 SQL 별칭에 그대로 넣는 취약점을 실습하기 위한 페이지 -->
   <h1>Alias Injection Lab</h1>
 
   <form method="get">
+    <!-- alias 파라미터가 그대로 SELECT ... AS {alias} 에 들어감 -->
     <label>alias: <input name="alias" value="{{ alias }}" placeholder="예: item_summary"></label>
     <button type="submit">실행</button>
     <button type="submit" name="mode" value="example">예제 실행</button>
@@ -12,6 +14,7 @@
   <p>입력한 alias는 결과 열 제목으로 그대로 사용됩니다. ORM annotate 흐름을 떠올려보세요.</p>
 
   <h2>Result</h2>
+  <!-- 조회된 행 수와 실행된 SQL/오류를 그대로 노출(학습용) -->
   <pre>count: {{ count }}</pre>
   <h3>Query / Error</h3>
   <pre>{{ query|safe }}</pre>
