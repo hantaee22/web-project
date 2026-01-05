@@ -26,7 +26,7 @@ services:
       DATABASE_NAME: vuln
       DATABASE_USER: root
       DATABASE_PASS: rootpw
-      CTF_FLAG: CTF{you_found_it}
+      CTF_FLAG: CTF{hantaee22}
     depends_on:
       db:
         condition: service_healthy
